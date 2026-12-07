@@ -1,1 +1,15 @@
 AI Usage:
+Copilot:
+without editing, debug so i can run a local host without error (currently i cant do npm run dev because it cant find package.json), and so it shows the actual home page and not the template
+
+Told me to run this command:
+cd .\writing-hub
+npm install react-router-dom firebase
+Copy-Item ..\.env.local .\.env.local
+npm run dev
+
+
+Google gemini debugging:
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js 1 info using npm@11.19.1 2 info using node@v24.22.1 3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc 4 silly config load:file:C:\Users\cayla\OneDrive\Documents\438\writing-hub\.npmrc 5 silly config load:file:C:\Users\cayla\.npmrc 6 silly config load:file:C:\Users\cayla\AppData\Roaming\npm\etc\npmrc 7 verbose title npm run dev 8 verbose argv "run" "dev" 9 verbose logfile logs-max:10 dir:C:\Users\cayla\AppData\Local\npm-cache\_logs\2026-12-07T22_24_41_846Z- 10 verbose logfile C:\Users\cayla\AppData\Local\npm-cache\_logs\2026-12-07T22_24_41_846Z-debug-0.log 11 silly logfile start cleaning logs, removing 1 files 12 verbose stack Error: Could not read package.json: Error: ENOENT: no such file or directory, open 'C:\Users\cayla\OneDrive\Documents\438\writing-hub\package.json' 12 verbose stack at async open (node:internal/fs/promises:1345:25) 12 verbose stack at async readFile (node:internal/fs/promises:2003:14) 12 verbose stack at async read (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\package-json\lib\read-package.js:9:18) 12 verbose stack at async PackageJson.load (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\package-json\lib\index.js:131:31) 12 verbose stack at async PackageJson.normalize (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\package-json\lib\index.js:117:5) 12 verbose stack at async #run (C:\Program Files\nodejs\node_modules\npm\lib\commands\run.js:90:13) 12 verbose stack at async RunScript.exec (C:\Program Files\nodejs\node_modules\npm\lib\commands\run.js:44:7) 12 verbose stack at async Npm.exec (C:\Program Files\nodejs\node_modules\npm\lib\npm.js:193:9) 12 verbose stack at async module.exports (C:\Program Files\nodejs\node_modules\npm\lib\cli\entry.js:67:5) 13 error code ENOENT 14 error syscall open 15 error path C:\Users\cayla\OneDrive\Documents\438\writing-hub\package.json 16 error errno -4058 17 error enoent Could not read package.json: Error: ENOENT: no such file or directory, open 'C:\Users\cayla\OneDrive\Documents\438\writing-hub\package.json' 18 error enoent This is related to npm not being able to find a file. 18 error enoent 19 verbose cwd C:\Users\cayla\OneDrive\Documents\438\writing-hub 20 verbose os Windows_NT 10.0.26300 21 verbose node v24.22.1 22 verbose npm v11.19.1 23 verbose exit -4058 24 verbose code -4058 25 error A complete log of this run can be found in: C:\Users\cayla\AppData\Local\npm-cache\_logs\2026-12-07T22_24_41_846Z-debug-0.log
+
+Above is the debug log given when I kept getting errors about package.json not being read/found.
