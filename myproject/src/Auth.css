@@ -1,0 +1,24 @@
+.auth-page {
+  width: 400px;
+  max-width: 100%;
+  margin: 48px auto;
+  padding: 0 16px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth-form input,
+.auth-form button {
+  padding: 8px;
+  font: inherit;
+}
+
+.auth-error {
+  color: #b00020;
+}
+
+/* CHANGE TO MATCH EXAMPLE PROVIDED IN CANVAS PAGE */
