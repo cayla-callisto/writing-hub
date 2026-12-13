@@ -75,7 +75,7 @@ function Home() {
     const document = {
       id: makeId(),
       folderId: activeFolderId,
-      title: kind === 'short' ? 'Quick capture' : 'Untitled document',
+      title: '',
       body: '',
       kind,
       titleSize: '28px',
@@ -158,11 +158,14 @@ function Home() {
           <nav className="document-list">
             {visibleDocuments.map((document) => (
               <button
+                className={document.id === activeDocumentId ? 'selected' : ''}
                 key={document.id}
-                onClick={() => setActiveDocumentId(document.id)}
-              >
+                onClick={() => setActiveDocumentId(document.id)}>
+
                 <strong>{document.title || 'Untitled'}</strong>
-                <span>{document.kind === 'short' ? 'Quick note' : 'Document'}</span>
+                <span className={`document-kind document-kind--${activeDocument.kind}`}>
+                  {activeDocument.kind === 'short' ? 'Quick note' : 'Document'}
+                </span>
                 {showTrash && (
                   <span
                     role="button"

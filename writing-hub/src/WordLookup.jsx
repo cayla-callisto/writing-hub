@@ -1,4 +1,3 @@
-// src/WordLookup.jsx
 import { useState } from 'react'
 
 async function getJson(url) {

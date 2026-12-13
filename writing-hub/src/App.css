@@ -1,113 +1,279 @@
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
+.hub {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  background: var(--bg);
+  color: var(--text);
 }
 
-.notes-app {
-  min-height: 100vh;
+.sidebar {
+  padding: 28px 18px;
   display: flex;
   flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  background: #ffbfce;
+  border-right: 1px solid var(--border);
 }
 
-.notes-header {
-  min-height: 72px;
-  padding: 8px 16px;
+.brand {
+  margin-bottom: 18px;
+  color: var(--text-h);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.sidebar-label,
+.eyebrow {
+  color: #7e141b;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.sidebar-label {
+  margin: 18px 0 2px;
+}
+
+.sidebar button,
+.toolbar button,
+.style-controls button {
+  padding: 9px 12px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.sidebar button {
+  text-align: left;
+}
+
+.sidebar button:hover,
+.toolbar button:hover,
+.style-controls button:hover {
+  border-color: var(--accent);
+}
+
+.sidebar button.selected,
+.document-list button.selected,
+.style-controls button.active {
+  background: var(--accent-bg);
+  border-color: #ffa481;
+}
+
+.sidebar .sign-out {
+  margin-top: auto;
+}
+
+.workspace {
+  min-width: 0;
+  padding: clamp(24px, 4vw, 52px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.topbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hub h1 {
+  margin: 6px 0 0;
+  color: var(--text-h);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  letter-spacing: -0.04em;
+}
+
+.hub h2 {
+  color: var(--text-h);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toolbar button:first-child {
+  color: white;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.toolbar button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.columns {
+  min-height: 440px;
+  display: grid;
+  grid-template-columns: minmax(190px, 250px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.document-list,
+.editor,
+.word-lookup {
+  min-width: 0;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.document-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.document-list button {
+  padding: 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: white;
-  border-bottom: 1px solid #888;
-}
-
-.notes-header h1 {
-  margin: 0;
-  font-size: 1.25rem; /* changed from 16px */
-}
-
-.notes-header button {
-  padding: 8px;
-  background: white;
-  border: 1px solid #888;
-}
-
-.notes-content {
-  flex: 1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-content: start;
-  align-items: start;
   gap: 8px;
-  padding: 16px;
-  background: #d3d3d3;
-}
-
-.note-preview {
-  width: 100%;
-  min-width: 0;
-  aspect-ratio: 1;
-  padding: 12px;
-  background: yellow;
-  overflow-wrap: anywhere;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-
-.note-header h2 {
-  margin: 0 0 16px;
-  font-size: 1rem;
-}
-
-.note-header input, .note-content textarea {
-  width: 100%;
-  font-family: inherit;
-  font-size: inherit;
-  border: 1px solid #888;
-  background: white;
-}
-
-.note-content {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  overflow: hidden;
-}
-
-.note-content p {
-  flex: 1;
-  min-height: 0;
-  margin: 0;
-  overflow: auto;
-  white-space: pre-wrap;
-}
-
-/* some of this feels unnecessary but i gen would get so many issues without all this */
-.note-content textarea {
-  flex: 1 1 0;
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  margin: 0;
-  padding: 4px;
-  resize: none;
-  overflow: auto;
-  font: inherit;
+  color: var(--text);
   text-align: left;
-  vertical-align: top;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
 }
 
-.notes-actions {
+.document-list button strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.document-kind {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  color: #725442;
+  background: #f1e8dc;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.document-kind--short {
+  color: #526448;
+  background: #e9eee2;
+}
+
+.editor {
+  min-height: 440px;
+}
+
+.style-controls {
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.style-controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.document-title,
+.document-body,
+.short-note {
+  width: 100%;
+  color: var(--text-h);
+  background: transparent;
+  border: 0;
+  font: inherit;
+}
+
+.document-title {
+  margin: 12px 0;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-weight: 700;
+}
+
+.document-body,
+.short-note {
+  min-height: 260px;
+  padding: 12px;
+  background: #fffaf3;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.empty-state {
+  padding: 52px 20px;
+  color: #806b5b;
+  text-align: center;
+}
+
+.word-lookup {
+  max-width: 680px;
+}
+
+.word-lookup form {
   display: flex;
   gap: 8px;
 }
 
-/* mobile */
-@media (max-width: 480px) {
-  .notes-content {
+.word-lookup input {
+  min-width: 0;
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.word-lookup button {
+  padding: 10px 14px;
+  color: white;
+  background: var(--sage);
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .hub {
     grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar .sign-out {
+    margin-top: 0;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  .editor {
+    min-height: 320px;
   }
 }
