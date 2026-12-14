@@ -1,14 +1,25 @@
-// src/Home.jsx
+// im adding a bunch of space to be able to track things better
+//sorry if its annoying
+//-------------------------------------------------------------------------------------------
+
+
+// imports
 import { useEffect, useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { onAuthStateChanged, signOut } from 'firebase/auth'
 import { auth } from './firebase'
 import WordLookup from './WordLookup'
 import './App.css'
+//-------------------------------------------------------------------------------------------
 
+
+// helpers
 const makeId = () => crypto.randomUUID()
 const storageKey = (uid) => `writing-hub:${uid}`
+//-------------------------------------------------------------------------------------------
 
+
+// main
 function Home() {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -17,10 +28,15 @@ function Home() {
   const [activeFolderId, setActiveFolderId] = useState('')
   const [activeDocumentId, setActiveDocumentId] = useState('')
   const [showTrash, setShowTrash] = useState(false)
+  //-------------------------------------------------------------------------------------------
 
+
+  // set up auth state, load for current user
   useEffect(() => onAuthStateChanged(auth, (currentUser) => {
     setUser(currentUser)
 
+
+    // load saved data from localStorage for the current user
     if (currentUser) {
       const saved = localStorage.getItem(storageKey(currentUser.uid))
       if (saved) {
@@ -40,7 +56,10 @@ function Home() {
 
     setLoading(false)
   }), [])
+  //-------------------------------------------------------------------------------------------
 
+
+  // save data when something changes
   useEffect(() => {
     if (!user || loading) return
     localStorage.setItem(
@@ -48,16 +67,30 @@ function Home() {
       JSON.stringify({ folders, documents }),
     )
   }, [user, loading, folders, documents])
+  //-------------------------------------------------------------------------------------------
 
+
+  // filter documents, active folder and trash
   const visibleDocuments = documents.filter((document) =>
     showTrash
       ? Boolean(document.deletedAt)
-      : document.folderId === activeFolderId && !document.deletedAt,
-  )
+      : document.folderId === activeFolderId && 
+       !document.deletedAt && 
+        folders.some(
+          (folder) => folder.id === activeFolderId && !folder.deletedAt,
+        ),
+      )
+  //-------------------------------------------------------------------------------------------
+
+
+  // find active document based on id, make sure it's not deleted
   const activeDocument = documents.find(
     (document) => document.id === activeDocumentId && !document.deletedAt,
   )
+  //-------------------------------------------------------------------------------------------
 
+
+  // add a new folder, set as active, clear current active folder
   function addFolder() {
     const name = window.prompt('Folder name')
     if (!name?.trim()) return
@@ -68,7 +101,10 @@ function Home() {
     setShowTrash(false)
     setActiveDocumentId('')
   }
+  //-------------------------------------------------------------------------------------------
 
+
+  // add a new doc, set as active, clear current active doc
   function addDocument(kind) {
     if (!activeFolderId) return
 
@@ -86,7 +122,10 @@ function Home() {
     setActiveDocumentId(document.id)
     setShowTrash(false)
   }
+  //-------------------------------------------------------------------------------------------
 
+
+  // update doc by id, merge changes into exising doc
   function updateDocument(id, changes) {
     setDocuments((current) =>
       current.map((document) =>
@@ -94,15 +133,73 @@ function Home() {
       ),
     )
   }
+  //-------------------------------------------------------------------------------------------
 
+
+  // rename folder by id
+  function renameFolder(id) {
+    const folder = folders.find((item) => item.id === id)
+    if (!folder) return
+
+    const name = window.prompt('Rename folder', folder.name)
+    if (name === null || !name.trim()) return
+
+    setFolders((current) =>
+      current.map((item) =>
+        item.id === id ? { ...item, name: name.trim() } : item,
+      ),
+    )
+  }
+  //-------------------------------------------------------------------------------------------
+
+
+  // rename doc by id
+  function renameDocument(id) {
+    const document = documents.find((item) => item.id === id)
+    if (!document) return
+
+    const name = window.prompt(
+      document.kind === 'short' ? 'Rename quick note' : 'Rename document',
+      document.title,
+    )
+    if (name === null || !name.trim()) return
+    updateDocument(id, { title: name.trim() })
+  }
+  //-------------------------------------------------------------------------------------------
+
+
+  // move folder to trash by id, clear active folder
+  function moveFolderToTrash(id) {
+    setFolders((current) =>
+      current.map((folder) =>
+        folder.id === id ? { ...folder, deletedAt: Date.now() } : folder,
+      ),
+    )
+
+    if (activeFolderId === id) {
+      setActiveFolderId('')
+      setActiveDocumentId('')
+    }
+
+    setShowTrash(true)
+  }
+  //-------------------------------------------------------------------------------------------
+
+
+  // move doc to trash by id, clear active doc
   function moveToTrash(id) {
     updateDocument(id, { deletedAt: Date.now() })
     setActiveDocumentId('')
   }
+  //-------------------------------------------------------------------------------------------
 
+  // rendering
   if (loading) return <p className="loading">Loading…</p>
   if (!user) return <Navigate to="/login" replace />
+  //-------------------------------------------------------------------------------------------
 
+  
+  // main render
   return (
     <div className="hub">
       <aside className="sidebar">
@@ -163,8 +260,8 @@ function Home() {
                 onClick={() => setActiveDocumentId(document.id)}>
 
                 <strong>{document.title || 'Untitled'}</strong>
-                <span className={`document-kind document-kind--${activeDocument.kind}`}>
-                  {activeDocument.kind === 'short' ? 'Quick note' : 'Document'}
+                <span className={`document-kind document-kind--${document.kind}`}>
+                  {document.kind === 'short' ? 'Quick note' : 'Document'}
                 </span>
                 {showTrash && (
                   <span
