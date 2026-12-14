@@ -48,6 +48,7 @@ function Signup() {
                 {error && <p className='auth-error'>{error}</p>}
                 <button type='submit'>Sign up</button>
             </form>
+            <p>Already have an account? Log in <Link to="login">here</Link>.</p>
         </main>
     )
 }

@@ -23,9 +23,6 @@
 
   --accent-text: hsl(343, 85%, 18%);
 
-  /* Word finder Button BG */
-  --finder: hsl(343, 80%, 45%);
-
   color-scheme: dark;
   color: var(--text);
   background: var(--bg);

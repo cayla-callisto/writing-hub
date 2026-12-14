@@ -48,8 +48,7 @@ function Login() {
                 {error && <p className='auth-error'>{error}</p>}
                 <button type='submit'>Log in</button>
             </form>
-            <p><Link to='/signup'>New user? Sign up here</Link></p>
-            {/* CHANGE SO THAT ONLY HERE IS LINKED */}
+            <p>New user? sign up <Link to='/signup'>here.</Link></p>
         </main>
     )
 }

@@ -17,8 +17,21 @@
   font: inherit;
 }
 
-.auth-error {
-  color: #b00020;
+.auth-form button {
+  color: var(--accent-text);
+  background: var(--accent-bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  cursor: pointer;
 }
 
-/* CHANGE TO MATCH EXAMPLE PROVIDED IN CANVAS PAGE */
+.auth-form input {
+  color: var(--text-h);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.auth-error {
+  color: hsl(343, 100%, 35%);
+}

@@ -111,7 +111,7 @@ function Home() {
     const document = {
       id: makeId(),
       folderId: activeFolderId,
-      title: '',
+      title: 'Untitled',
       body: '',
       kind,
       titleSize: '28px',
@@ -439,7 +439,7 @@ function Home() {
                 <input
                   className="document-title"
                   style={{ fontSize: activeDocument.titleSize }}
-                  value={activeDocument.title}
+                  value={activeDocument.title || 'Untitled'}
                   onChange={(event) =>
                     updateDocument(activeDocument.id, { title: event.target.value })
                   }
@@ -447,7 +447,7 @@ function Home() {
                 />
 
                 {activeDocument.kind === 'short' ? (
-                  <input
+                  <textarea
                     className="short-note"
                     value={activeDocument.body}
                     onChange={(event) =>

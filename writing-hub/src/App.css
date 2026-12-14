@@ -7,7 +7,6 @@
   color: var(--text);
 }
 
-
 /* SIDEBAR on left */
 .sidebar {
   padding: 28px 18px;
@@ -69,6 +68,11 @@
   background: var(--accent-bg);
   color: var(--accent-text);
   border-color: var(--accent);
+}
+
+.document-list button.selected .document-kind {
+  color: var(--text-h);
+  background: var(--bg);
 }
 
 .sidebar .sign-out {
@@ -169,8 +173,8 @@
 .document-kind {
   flex: 0 0 auto;
   padding: 3px 8px;
-  color: hsl(343, 100%, 92%);
-  background: hsl(343, 100%, 15%);
+  color: var(--accent-text);
+  background: var(--accent-bg);
   border-radius: 999px;
   font-size: 0.7rem;
   font-weight: 600;
@@ -178,8 +182,8 @@
 
 /* QUICK NOTE LABEL */
 .document-kind--short {
-  color: hsl(343, 100%, 92%);
-  background: hsl(343, 100%, 15%);
+  color: var(--accent-text);
+  background: var(--accent-bg);
 }
 
 .editor {
@@ -194,6 +198,22 @@
   gap: 8px;
 }
 
+.style-controls select {
+  padding: 5px 12px;
+  color: var(--accent-text);
+  background: var(--accent-bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.style-controls select option:hover,
+.style-controls select option:checked {
+  color: var(--text-h);
+  background: var(--accent);
+}
+
 .style-controls label {
   display: flex;
   align-items: center;
@@ -203,6 +223,7 @@
 .document-title,
 .document-body,
 .short-note {
+  box-sizing: border-box;
   width: 100%;
   color: var(--text-h);
   background: transparent;
@@ -236,10 +257,6 @@
   text-align: center;
 }
 
-.word-lookup {
-  max-width: 680px;
-}
-
 .word-lookup form {
   display: flex;
   gap: 8px;
@@ -251,12 +268,14 @@
   padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: 9px;
+  color: var(--accent-text);
+  background: var(--accent-bg);
 }
 
 .word-lookup button {
   padding: 10px 14px;
   color: var(--text-h);
-  background: var(--finder);
+  background: var(--accent);
   border: 0;
   border-radius: 9px;
   cursor: pointer;
