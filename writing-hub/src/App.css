@@ -281,6 +281,11 @@
   cursor: pointer;
 }
 
+.word-lookup input::placeholder {
+  color: var(--accent-text);
+  opacity: 1;
+}
+
 .folder-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -307,6 +312,10 @@
 }
 
 .document-list-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   width: 100%;
 }
 

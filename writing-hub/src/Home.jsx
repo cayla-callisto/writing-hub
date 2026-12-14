@@ -85,7 +85,9 @@ function Home() {
 
   // find active document based on id, make sure it's not deleted
   const activeDocument = documents.find(
-    (document) => document.id === activeDocumentId && !document.deletedAt,
+    (document) => 
+      document.id === activeDocumentId &&
+      (showTrash ? Boolean(document.deletedAt) : !document.deletedAt),
   )
   //-------------------------------------------------------------------------------------------
 
@@ -349,7 +351,7 @@ function Home() {
                 <div className="document-list-item" key={`folder-${folder.id}`}>
                   <div className="document-list-entry">
                     <strong>{folder.name}</strong>
-                    <span className="document-kind">Folders</span>
+                    <span className="document-kind">Folder</span>
                   </div>
                   <div className="document-list-actions">
                     <button onClick={() => restoreFolder(folder.id)}>Restore</button>
@@ -403,8 +405,9 @@ function Home() {
 
           {/* DOCUMENT EDITOR */}
           <section className="editor">
-            {activeDocument && !showTrash ? (
+            {activeDocument ? (
               <>
+              {!showTrash && (
                 <div className="style-controls">
                   <label>
                     Title size
@@ -435,9 +438,11 @@ function Home() {
                     Delete
                   </button>
                 </div>
+                )}
 
                 <input
                   className="document-title"
+                  readOnly={showTrash}
                   style={{ fontSize: activeDocument.titleSize }}
                   value={activeDocument.title || 'Untitled'}
                   onChange={(event) =>
@@ -449,7 +454,12 @@ function Home() {
                 {activeDocument.kind === 'short' ? (
                   <textarea
                     className="short-note"
+                    readOnly={showTrash}
                     value={activeDocument.body}
+                    style={{
+                      fontWeight: activeDocument.bold ? 'bold' : 'normal',
+                      fontStyle: activeDocument.italic ? 'italic' : 'normal',
+                    }}
                     onChange={(event) =>
                       updateDocument(activeDocument.id, { body: event.target.value })
                     }
@@ -459,6 +469,7 @@ function Home() {
                 ) : (
                   <textarea
                     className="document-body"
+                    readOnly={showTrash}
                     value={activeDocument.body}
                     style={{
                       fontWeight: activeDocument.bold ? 'bold' : 'normal',
@@ -474,8 +485,15 @@ function Home() {
               </>
             ) : (
               <div className="empty-state">
-                <h2>{showTrash ? 'Nothing in the trash' : 'Choose a document'}</h2>
-                <p>Create a folder, then add a document or quick note.</p>
+                <h2>{showTrash
+                      ? 'Nothing selected'
+                      : 'Choose a document'}
+                </h2>
+                <p>
+                  {showTrash
+                    ? "Either nothing is in the trash, or you haven't selected a document or quick note."
+                    : 'Create a folder, then add a document or quick note.'}
+                </p>
               </div>
             )}
           </section>
