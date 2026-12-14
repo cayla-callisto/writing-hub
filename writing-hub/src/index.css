@@ -1,15 +1,32 @@
 :root {
-  --text: #493b32;
-  --text-h: #30251f;
-  --bg: #fbf6ee;
-  --surface: #fffdf9;
-  --border: #ffc281;
-  --accent: #ff5f2f;
-  --accent-bg: #ffe5d6;
-  --sage: #66745b;
-  --shadow: 0 8px 24px rgba(67, 43, 27, 0.08);
+  /* Button Titles */
+  --text: hsl(343, 70%, 88%);
 
-  color-scheme: light;
+  /* Titles and Input Text */
+  --text-h: hsl(343, 85%, 96%);
+
+  /* Hub Background */
+  --bg: hsl(343, 45%, 8%);
+
+  /* Button BG on Sidebar */
+  /* BG on Doc list, Text Editor, Word finder */
+  --surface: hsl(343, 35%, 14%);
+
+  /* Borders */
+  --border: hsl(343, 30%, 28%);
+
+  /* New Document Button BG */
+  --accent: hsl(343, 85%, 62%);
+
+  /* Folder and Doc BG */
+  --accent-bg: hsl(343, 80%, 90%);
+
+  --accent-text: hsl(343, 85%, 18%);
+
+  /* Word finder Button BG */
+  --finder: hsl(343, 80%, 45%);
+
+  color-scheme: dark;
   color: var(--text);
   background: var(--bg);
   font-family: system-ui, 'Segoe UI', sans-serif;

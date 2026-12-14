@@ -267,19 +267,26 @@ function Home() {
         <button onClick={addFolder}>＋ New folder</button>
 
         <p className="sidebar-label">YOUR FOLDERS</p>
-        {folders.map((folder) => (
-          <button
-            className={folder.id === activeFolderId && !showTrash ? 'selected' : ''}
-            key={folder.id}
-            onClick={() => {
-              setActiveFolderId(folder.id)
-              setActiveDocumentId('')
-              setShowTrash(false)
-            }}
-          >
-            {folder.name}
-          </button>
-        ))}
+        {folders
+          .filter((folder) => !folder.deletedAt)
+          .map((folder) =>
+            <div className="folder-row" key={folder.id}>
+              <button
+                className={folder.id === activeFolderId && !showTrash ? 'selected' : ''}
+                onClick={() => {
+                setActiveFolderId(folder.id)
+                  setActiveDocumentId('')
+                  setShowTrash(false)
+              }}
+              >
+                {folder.name}
+              </button>
+              <div className="folder-actions">
+                <button onClick={() => renameFolder(folder.id)}>Rename</button>
+                <button onClick={() => moveFolderToTrash(folder.id)}>Trash</button>
+              </div>
+            </div>
+        )}
 
         <button
           className={showTrash ? 'selected' : ''}
@@ -336,29 +343,59 @@ function Home() {
           
           {/* DOCUMENT LIST */}
           <nav className="document-list">
-            {visibleDocuments.map((document) => (
-              <button
-                className={document.id === activeDocumentId ? 'selected' : ''}
-                key={document.id}
-                onClick={() => setActiveDocumentId(document.id)}>
+            {showTrash && folders
+              .filter((folder) => folder.deletedAt)
+              .map((folder) => (
+                <div className="document-list-item" key={`folder-${folder.id}`}>
+                  <div className="document-list-entry">
+                    <strong>{folder.name}</strong>
+                    <span className="document-kind">Folders</span>
+                  </div>
+                  <div className="document-list-actions">
+                    <button onClick={() => restoreFolder(folder.id)}>Restore</button>
+                    <button onClick={() => permanentlyDeleteFolder(folder.id)}>Delete Forever</button>
+                  </div>
+                </div>
+              ))
+            }
 
-                <strong>{document.title || 'Untitled'}</strong>
-                <span className={`document-kind document-kind--${document.kind}`}>
-                  {document.kind === 'short' ? 'Quick note' : 'Document'}
-                </span>
-                {showTrash && (
-                  <span
-                    role="button"
-                    tabIndex={0}
-                    onClick={(event) => {
-                      event.stopPropagation()
-                      updateDocument(document.id, { deletedAt: null })
-                    }}
-                  >
-                    Restore
+            {visibleDocuments.map((document) => (
+              <div className="document-list-item" key={document.id}>
+                <button
+                  className={`document-list-entry ${
+                    document.id === activeDocumentId ? 'selected' : ''
+                  }`}
+                  onClick={() => setActiveDocumentId(document.id)}
+                >
+                  <strong>{document.title || 'Untitled'}</strong>
+                  <span className={`document-kind document-kind--${document.kind}`}>
+                    {document.kind === 'short' ? 'Quick note' : 'Document'}
                   </span>
-                )}
-              </button>
+                </button>
+
+                <div className="document-list-actions">
+                  {!showTrash && (
+                    <button onClick={() => renameDocument(document.id)}>Rename</button>
+                  )}
+                  {showTrash && (
+                    <>
+                      <button
+                        disabled={folders.some(
+                          (folder) =>
+                            folder.id === document.folderId && folder.deletedAt,
+                        )}
+                        onClick={() => updateDocument(document.id, { deletedAt: null })}
+                        title="Restore folder"
+                      >
+                        Restore
+                      </button>
+                      <button onClick={() => permanentlyDeleteDocument(document.id)}>
+                        Delete Forever
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
             ))}
           </nav>
           {/* ---------------------------------------------------------------------------------- */}

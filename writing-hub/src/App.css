@@ -1,3 +1,4 @@
+/* hub */
 .hub {
   min-height: 100vh;
   display: grid;
@@ -6,16 +7,19 @@
   color: var(--text);
 }
 
+
+/* SIDEBAR on left */
 .sidebar {
   padding: 28px 18px;
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 10px;
-  background: #ffbfce;
+  background: var(--surface);
   border-right: 1px solid var(--border);
 }
 
+/* Draftroom */
 .brand {
   margin-bottom: 18px;
   color: var(--text-h);
@@ -23,9 +27,10 @@
   font-weight: 700;
 }
 
+/* YOUR FOLDERS and WRITING SPACE/RECOVER YOUR WORK */
 .sidebar-label,
 .eyebrow {
-  color: #7e141b;
+  color: var(--text-h);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -35,6 +40,7 @@
   margin: 18px 0 2px;
 }
 
+/* buttons */
 .sidebar button,
 .toolbar button,
 .style-controls button {
@@ -56,11 +62,13 @@
   border-color: var(--accent);
 }
 
+/* BUTTON SELECTED */
 .sidebar button.selected,
 .document-list button.selected,
 .style-controls button.active {
   background: var(--accent-bg);
-  border-color: #ffa481;
+  color: var(--accent-text);
+  border-color: var(--accent);
 }
 
 .sidebar .sign-out {
@@ -101,8 +109,9 @@
   gap: 8px;
 }
 
+/*  */
 .toolbar button:first-child {
-  color: white;
+  color: var(--text-h);
   background: var(--accent);
   border-color: var(--accent);
 }
@@ -128,7 +137,6 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
-  box-shadow: var(--shadow);
 }
 
 .document-list {
@@ -157,19 +165,21 @@
   white-space: nowrap;
 }
 
+/* DOCUMENT LABEL */
 .document-kind {
   flex: 0 0 auto;
   padding: 3px 8px;
-  color: #725442;
-  background: #f1e8dc;
+  color: hsl(343, 100%, 92%);
+  background: hsl(343, 100%, 15%);
   border-radius: 999px;
   font-size: 0.7rem;
   font-weight: 600;
 }
 
+/* QUICK NOTE LABEL */
 .document-kind--short {
-  color: #526448;
-  background: #e9eee2;
+  color: hsl(343, 100%, 92%);
+  background: hsl(343, 100%, 15%);
 }
 
 .editor {
@@ -207,20 +217,22 @@
   font-weight: 700;
 }
 
+/* BODY (Editor) */
 .document-body,
 .short-note {
   min-height: 260px;
   padding: 12px;
-  background: #fffaf3;
+  background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 10px;
   line-height: 1.7;
   resize: vertical;
 }
 
+/*  */
 .empty-state {
   padding: 52px 20px;
-  color: #806b5b;
+  color: var(--text);
   text-align: center;
 }
 
@@ -243,11 +255,40 @@
 
 .word-lookup button {
   padding: 10px 14px;
-  color: white;
-  background: var(--sage);
+  color: var(--text-h);
+  background: var(--finder);
   border: 0;
   border-radius: 9px;
   cursor: pointer;
+}
+
+.folder-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px
+}
+
+.folder-actions,
+.document-list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.folder-actions button,
+.document-list-actions button {
+  padding: 5px 8px;
+  font-size: 0.75rem;
+}
+
+.document-list-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.document-list-entry {
+  width: 100%;
 }
 
 @media (max-width: 760px) {
