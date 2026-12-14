@@ -1,5 +1,5 @@
 // im adding a bunch of space to be able to track things better
-//sorry if its annoying
+// sorry if its annoying
 //-------------------------------------------------------------------------------------------
 
 
@@ -168,7 +168,7 @@ function Home() {
   //-------------------------------------------------------------------------------------------
 
 
-  // move folder to trash by id, clear active folder
+  // move folder to trash by id
   function moveFolderToTrash(id) {
     setFolders((current) =>
       current.map((folder) =>
@@ -186,19 +186,74 @@ function Home() {
   //-------------------------------------------------------------------------------------------
 
 
-  // move doc to trash by id, clear active doc
+  // restore folder by id
+  function restoreFolder(id) {
+    setFolders((current) =>
+      current.map((folder) =>
+      folder.id === id ? { ...folder, deletedAt: null } : folder,
+      ),
+    )
+    setActiveFolderId(id)
+    setActiveDocumentId('')
+    setShowTrash(false)
+  }
+  //-------------------------------------------------------------------------------------------
+
+
+  // move doc to trash by id
   function moveToTrash(id) {
     updateDocument(id, { deletedAt: Date.now() })
     setActiveDocumentId('')
   }
   //-------------------------------------------------------------------------------------------
+  
+
+  // restore doc by id??
+
+  //-------------------------------------------------------------------------------------------
+
+
+  // permanently delete folder by id
+  function permanentlyDeleteFolder(id) {
+    const folder = folders.find((item) => item.id === id)
+    if (!folder) return
+    if (!window.confirm(`Permanently delete "${folder.name}" and all its documents?`,
+    )) { return }
+
+    setFolders((current) => current.filter((item) => item.id !== id))
+    setDocuments((current) => current.filter((document) => document.folderId !== id),
+    )
+    if (activeFolderId === id) {
+      setActiveFolderId('')
+      setActiveDocumentId('')
+    }
+  }
+  //-------------------------------------------------------------------------------------------
+
+
+  // permanently delete doc by id
+  function permanentlyDeleteDocument(id) {
+    const document = documents.find((item) => item.id === id)
+    if (!document) return
+
+    const name = document.title || 'Untitled'
+    if (!window.confirm(`Permanently delete "${name}"?`)) {
+      return
+    }
+
+    setDocuments((current) => current.filter((item) => item.id !== id))
+    if (activeDocumentId === id) setActiveDocumentId('')
+  }
+  //-------------------------------------------------------------------------------------------
+
+
 
   // rendering
   if (loading) return <p className="loading">Loading…</p>
   if (!user) return <Navigate to="/login" replace />
   //-------------------------------------------------------------------------------------------
 
-  
+
   // main render
   return (
     <div className="hub">
