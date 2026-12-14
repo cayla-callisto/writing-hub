@@ -256,7 +256,12 @@ function Home() {
 
   // main render
   return (
+    // main container
     <div className="hub">
+
+
+      {/* ---------------------------------------------------------------------------------- */}
+      {/* sidebar */}
       <aside className="sidebar">
         <div className="brand">Draftroom</div>
         <button onClick={addFolder}>＋ New folder</button>
@@ -287,13 +292,30 @@ function Home() {
         </button>
         <button className="sign-out" onClick={() => signOut(auth)}>Sign out</button>
       </aside>
+      {/* end of sidebar */}
+      {/* ---------------------------------------------------------------------------------- */}
 
+
+      {/* ---------------------------------------------------------------------------------- */}
+      {/* main workspace */}
       <main className="workspace">
+
+
+        {/* topbar */}
         <header className="topbar">
+          
+          
+          {/* ---------------------------------------------------------------------------------- */}
+          {/* TRASH PAGE : MAIN PAGE */}
           <div>
             <p className="eyebrow">{showTrash ? 'RECOVER YOUR WORK' : 'WRITING SPACE'}</p>
             <h1>{showTrash ? 'Trash' : 'Your documents'}</h1>
           </div>
+          {/*  */}
+          {/* ---------------------------------------------------------------------------------- */}
+
+
+          {/* MAIN PAGE BUTTONS - New Doc or Note */}
           {!showTrash && (
             <div className="toolbar">
               <button disabled={!activeFolderId} onClick={() => addDocument('long')}>
@@ -305,8 +327,14 @@ function Home() {
             </div>
           )}
         </header>
+        {/* end of topbar */}
 
+
+        {/* ---------------------------------------------------------------------------------- */}
+        {/* Columns - List and Editor */}
         <div className="columns">
+          
+          {/* DOCUMENT LIST */}
           <nav className="document-list">
             {visibleDocuments.map((document) => (
               <button
@@ -333,7 +361,10 @@ function Home() {
               </button>
             ))}
           </nav>
+          {/* ---------------------------------------------------------------------------------- */}
 
+
+          {/* DOCUMENT EDITOR */}
           <section className="editor">
             {activeDocument && !showTrash ? (
               <>
@@ -411,10 +442,17 @@ function Home() {
               </div>
             )}
           </section>
-        </div>
+          {/* END OF DOCUMENT EDITOR */}
+          {/* ---------------------------------------------------------------------------------- */}
 
+
+
+        </div>
+        {/* WORD LOOKUP */}
         <WordLookup />
       </main>
+      {/* end of main workspace */}
+      {/* ---------------------------------------------------------------------------------- */}
     </div>
   )
 }
